@@ -1,0 +1,65 @@
+---
+title: "PROJECT"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{PROJECT}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(PROJECTAFORCEDSA5403)
+```
+
+```
+PROJECTAFORCEDSA5403::mylogistic(formula = Admission ~ GRE + GPA,
+                                 data = ProbBayes::GradSchoolAdmission,
+                                 burn = 1000,
+                                 iter = 15000)
+```
+
+The bayesian analysis of the GradSchoolAdmission data frame results in point estimates for beta0, beta1, and beta2, of approximately -6.2, 0.003, and 0.96, respectively. From a comparison between bayesian and classical analysis (shown below),  the JAGS script produces relatively similar point estimates for GPA and GRE although the JAGS script comes out consistently higher and has lower and upper HDI ranges that incorporate the values produced in a classical analysis. 
+
+Visually, the script shows relatively low ESS for the beta parameters although the autocorrelation is relatively good. The shrink factor appears poor particularly for beta2. These same poor observations in terms of shrink factor and ESS are also present in the figures for "guess". 
+
+```
+Finished running the simulation
+                 Mean      Median         Mode    ESS HDImass       HDIlow     HDIhigh CompVal
+beta0    -6.201500568 -5.92278000 -5.541535370 3298.9    0.95 -1.01995e+01 -2.87369000      NA
+beta[1]   0.003299869  0.00318005  0.002959828 5941.4    0.95  3.27581e-04  0.00625787      NA
+beta[2]   0.964347468  0.90732400  0.850009366 4816.6    0.95  8.80701e-02  1.96600000      NA
+zbeta0   -0.993126029 -0.94676800 -0.878675342 2246.5    0.95 -1.47950e+00 -0.59748600      NA
+zbeta[1]  0.381189446  0.36734750  0.341908572 5941.4    0.95  3.78411e-02  0.72288700      NA
+zbeta[2]  0.366998603  0.34529750  0.323487056 4816.6    0.95  3.35165e-02  0.74819400      NA
+guess     0.120572581  0.09736845  0.026284016 2729.6    0.95  2.38831e-06  0.31240300      NA
+         PcntGtCompVal ROPElow ROPEhigh PcntLtROPE PcntInROPE PcntGtROPE
+beta0               NA      NA       NA         NA         NA         NA
+beta[1]             NA      NA       NA         NA         NA         NA
+beta[2]             NA      NA       NA         NA         NA         NA
+zbeta0              NA      NA       NA         NA         NA         NA
+zbeta[1]            NA      NA       NA         NA         NA         NA
+zbeta[2]            NA      NA       NA         NA         NA         NA
+guess               NA      NA       NA         NA         NA         NA
+```
+
+![](C:/Users\tcaal\Desktop\Bayesian\Module_15\Q10.1.png){}
+![](C:/Users\tcaal\Desktop\Bayesian\Module_15\Q10.2.png){}
+![](C:/Users\tcaal\Desktop\Bayesian\Module_15\Q10.3.png){}
+![](C:/Users\tcaal\Desktop\Bayesian\Module_15\Q10.4.png){}
+![](C:/Users\tcaal\Desktop\Bayesian\Module_15\Q10.5.png){}
+![](C:/Users\tcaal\Desktop\Bayesian\Module_15\Q10.6.png){}
+
+```{r}
+ylm <- glm(Admission ~ GRE + GPA,
+          data = PROJECTAFORCEDSA5403::grad,
+          family = binomial(link = "logit"))
+summary(ylm)
+```
+
